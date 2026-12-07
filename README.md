@@ -33,6 +33,8 @@ Generation PC (Stable Diffusion WebUI + ControlNet)
 - ControlNet Cannyモデル
 - 任意: M5StickC Plus2、ジョイスティック
 
+部品表、コード既定のピン割り当て、ICS43434の接続は [必要な部品と機材](docs/hardware.md) を参照してください。
+
 ## セットアップ
 
 ### 1. 生成PC
@@ -76,6 +78,7 @@ M5StickC Plus2の配線・書き込み手順は [src/m5stick_controller/README.m
 
 ## セキュリティとプライバシー
 
+- `.env` とAPIキーは絶対にコミットしません。
 - 会場で撮影・生成した画像、プロンプト、センサー値はデフォルトでGit管理から除外されます。
 - 公開展示で撮影画像を保存する場合は、参加者への案内と保存期間を別途定めてください。
 
