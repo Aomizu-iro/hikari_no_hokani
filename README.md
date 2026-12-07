@@ -1,4 +1,4 @@
-# Reconstructed Reality
+# 光のほかに
 
 身体・環境のセンサー値と撮影画像の輪郭を用い、Stable Diffusion / ControlNetで写真を再構成する展示作品です。Raspberry Piのカメラが撮影と計測を行い、生成PCが画像生成と展示画面の配信を担当します。
 
