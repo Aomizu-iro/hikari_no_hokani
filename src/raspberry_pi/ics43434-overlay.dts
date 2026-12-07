@@ -1,0 +1,50 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * ICS43434 I2S MEMS microphone for Raspberry Pi 3A+.
+ *
+ * Wiring:
+ *   GPIO18 (physical pin 12) -> BCLK
+ *   GPIO19 (physical pin 35) -> LRCL
+ *   GPIO20 (physical pin 38) -> DOUT
+ *   GND                       -> SEL (left channel)
+ */
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&i2s>;
+        __overlay__ {
+            status = "okay";
+        };
+    };
+
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            ics43434: ics43434-codec {
+                #sound-dai-cells = <0>;
+                compatible = "invensense,ics43432";
+                status = "okay";
+            };
+
+            ics43434_sound: ics43434-sound {
+                compatible = "simple-audio-card";
+                simple-audio-card,name = "ics43434";
+                simple-audio-card,format = "i2s";
+                simple-audio-card,bitclock-master = <&ics43434_cpu>;
+                simple-audio-card,frame-master = <&ics43434_cpu>;
+                status = "okay";
+
+                ics43434_cpu: simple-audio-card,cpu {
+                    sound-dai = <&i2s>;
+                };
+
+                simple-audio-card,codec {
+                    sound-dai = <&ics43434>;
+                };
+            };
+        };
+    };
+};

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <title>Control Console</title>
+  <link rel="stylesheet" href="/control/style.css">
+</head>
+<body>
+  <main class="console">
+    <header class="topline">
+      <span>RECONSTRUCTED REALITY / CONTROL CONSOLE</span>
+      <span id="connection" class="connection">CONNECTING</span>
+    </header>
+
+    <section class="current" aria-label="現在の処理状況">
+      <p class="label">CURRENT PROCESS</p>
+      <p id="stage" class="stage">WAITING</p>
+      <p id="message" class="message">生成PCへの接続を確認しています。</p>
+      <dl class="current-meta">
+        <div><dt>CAPTURE</dt><dd id="captureId">—</dd></div>
+        <div><dt>UPDATED</dt><dd id="updatedAt">—</dd></div>
+        <div><dt>PI LAST SEEN</dt><dd id="lastSeen">—</dd></div>
+        <div><dt>ELAPSED</dt><dd id="duration">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="split">
+      <section class="terminal-panel" aria-label="実行ログ">
+        <p class="label">EVENT LOG <span id="eventCount"></span></p>
+        <ol id="events" class="events"></ol>
+      </section>
+
+      <section class="terminal-panel" aria-label="現在の生成条件">
+        <p class="label">CURRENT PARAMETERS</p>
+        <dl class="parameters">
+          <div><dt>PROMPT</dt><dd id="prompt">—</dd></div>
+          <div><dt>TEMPERATURE</dt><dd id="temp">—</dd></div>
+          <div><dt>HUMIDITY</dt><dd id="humid">—</dd></div>
+          <div><dt>PRESSURE</dt><dd id="pressure">—</dd></div>
+          <div><dt>SOUND</dt><dd id="sound">—</dd></div>
+          <div><dt>HEART RATE</dt><dd id="bpm">—</dd></div>
+          <div><dt>CONTROLNET</dt><dd id="controlnet">—</dd></div>
+          <div><dt>ERROR</dt><dd id="error" class="error">—</dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <section class="terminal-panel captures" aria-label="保存済みの生成画像">
+      <p class="label">CAPTURE ARCHIVE <span id="archiveCount"></span></p>
+      <ol id="archive" class="archive"></ol>
+    </section>
+  </main>
+  <script src="/control/app.js"></script>
+</body>
+</html>

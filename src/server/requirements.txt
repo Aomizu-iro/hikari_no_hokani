@@ -1,0 +1,6 @@
+flask
+waitress
+requests
+pillow
+python-dotenv
+openai

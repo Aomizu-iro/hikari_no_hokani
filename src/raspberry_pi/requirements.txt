@@ -1,0 +1,12 @@
+# Install Picamera2 using the Raspberry Pi OS package manager first.
+numpy
+opencv-python
+requests
+pillow
+python-dotenv
+gpiozero
+adafruit-blinka
+adafruit-extended-bus
+adafruit-circuitpython-ahtx0
+adafruit-circuitpython-bmp280
+adafruit-circuitpython-rgb-display

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0c">
+  <title>Exhibition Display</title>
+  <link rel="stylesheet" href="/exhibition/style.css">
+</head>
+<body>
+  <main class="display" aria-live="polite">
+    <section class="image-panel" aria-label="撮影・生成画像">
+      <img id="mainImage" alt="保存された生成画像">
+      <div id="imageState" class="image-state" hidden>RECONSTRUCTING</div>
+    </section>
+
+    <aside class="data-panel" aria-label="撮影条件と生成プロンプト">
+      <section class="sensor-block">
+        <p class="label">CAPTURE CONDITIONS</p>
+        <dl class="sensors">
+          <div><dt>HEART RATE</dt><dd id="bpm">—</dd></div>
+          <div><dt>AMBIENT SOUND</dt><dd id="sound">—</dd></div>
+          <div><dt>TEMPERATURE</dt><dd id="temp">—</dd></div>
+          <div><dt>HUMIDITY</dt><dd id="humid">—</dd></div>
+          <div><dt>PRESSURE</dt><dd id="pressure">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="prompt-block">
+        <p class="label">PROMPT</p>
+        <p id="prompt" class="prompt">—</p>
+      </section>
+
+      <p id="timestamp" class="timestamp">—</p>
+    </aside>
+
+    <nav id="history" class="history" aria-label="これまでに撮影された画像"></nav>
+
+    <section id="archiveOverlay" class="archive-overlay" aria-label="過去に撮影された画像" hidden>
+      <div class="archive-heading">
+        <p>CAPTURE ARCHIVE</p>
+        <span><b id="archivePage">—</b> &nbsp; MOVE: SELECT / PUSH: VIEW</span>
+      </div>
+      <div id="archiveGrid" class="archive-grid"></div>
+    </section>
+  </main>
+  <audio id="generationSound" preload="auto">
+    <source src="/exhibition/sounds/generation-complete.wav" type="audio/wav">
+  </audio>
+  <script src="/exhibition/app.js"></script>
+</body>
+</html>
