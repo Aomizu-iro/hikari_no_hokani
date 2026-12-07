@@ -1,0 +1,25 @@
+# Secrets and per-machine settings
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Operating-system and editor files
+.DS_Store
+.vscode/
+
+# Runtime data; may contain visitor images, prompts, and sensor readings
+src/server/capture_archive/
+src/server/prompt_interpretation_logs/
+src/server/monitor_data/
+src/server/monitor_data_ai_interpreted/
+src/server/exhibition_display/seed_images/*
+!src/server/exhibition_display/seed_images/README.md
+src/server/exhibition_display/sounds/*.wav
+!src/server/exhibition_display/sounds/README.md
