@@ -6,11 +6,56 @@
 
 ```text
 Raspberry Piカメラ・センサー ── ネットワーク ── 生成PC
-       │                                           ├─ 展示画面
+       │                                        ├─ 展示画面
        └─ Pi本体の画面・ボタン                     └─ 管理画面
 ```
 
 Piと生成PCは同一LANまたはTailscaleで接続します。生成PCのアドレスは `.env` の `WINDOWS_SERVER_URL` に設定します。
+
+## ネットワークとTailscale
+
+会場のWi-Fiや設置場所が変わってもPiと生成PCを確実につなぐため、この作品ではTailscaleの利用を想定しています。Tailscaleは機器間の安全なネットワーク経路を作るものであり、画像生成サーバーそのものを公開するサービスではありません。
+
+### 接続する機器
+
+| 機器 | Tailscale | 役割 |
+| --- | --- | --- |
+| Raspberry Pi | 必須推奨 | 生成PCの `/generate` APIへ画像・センサー値を送信 |
+| 生成PC | 必須推奨 | Piからの要求を受け、展示画面と管理画面を配信 |
+| BLE中継用Windows PC | BLE中継を使う場合のみ | 展示操作を生成PCの `/control/input` APIへ送信 |
+| 展示画面を表示するPC | 任意 | 生成PC上で画面を開く場合は不要。別PCで開く場合は同じTailnetに参加 |
+
+### 初回設定
+
+1. Raspberry Piと生成PCにTailscaleをインストールし、**同じTailnetのアカウント**でログインします。Piではインストール後に `sudo tailscale up` を実行します。WindowsではTailscaleアプリからログインします。
+2. 生成PC上で `tailscale ip` と `tailscale status` を実行し、Tailscale IPまたはMagicDNS名を確認します。
+3. Piのリポジトリ直下にある `.env` で、`WINDOWS_SERVER_URL` を次の形式で設定します。
+
+   ```dotenv
+   WINDOWS_SERVER_URL=http://生成PCのTailscale_IPまたはMagicDNS名:5000/generate
+   ```
+
+4. BLE中継を使う場合は、中継PCの `.env` に生成PCのベースURLを設定します。
+
+   ```dotenv
+   EXHIBITION_SERVER_URL=http://生成PCのTailscale_IPまたはMagicDNS名:5000
+   ```
+
+5. Piから `tailscale ping 生成PCのTailscale_IPまたはMagicDNS名` を実行し、疎通を確認します。続けて `http://生成PCのアドレス:5000/health` を開くか、HTTPクライアントで `{"status":"ok"}` が返ることを確認します。
+
+Linux（Raspberry Pi OS）とWindowsの導入手順は、Tailscale公式ドキュメントの [Linux版](https://tailscale.com/docs/install/linux) と [Windows版](https://tailscale.com/docs/install/windows) を参照してください。Tailscale IP・MagicDNS名の確認には `tailscale ip` と `tailscale status` が使えます。[公式の接続確認手順](https://tailscale.com/docs/how-to/connect-to-devices) も参照してください。
+
+### LANだけで運用する場合
+
+Piと生成PCが常に同じ信頼できるLANにあるなら、Tailscaleを使わずに生成PCの固定LAN IPまたはホスト名を `WINDOWS_SERVER_URL` に設定しても動作します。会場ごとにIPが変わる場合は、Pi側の `.env` を更新してから起動します。
+
+### 公開時・展示時の注意
+
+- `WINDOWS_SERVER_URL`、`EXHIBITION_SERVER_URL`、各トークンの実値は `.env` だけに保存し、GitHubへは追加しません。
+- `GENERATION_API_TOKEN` を設定すると、Piからの `/generate` 要求にBearerトークンが必要になります。Pi側の同名の値と一致させてください。
+- `CONTROLLER_API_TOKEN` を設定すると、BLE中継からの展示操作にBearerトークンが必要になります。生成PCと中継PCで同じ値を設定してください。
+- 生成サーバーはポート5000で全ネットワークインターフェースに待ち受けます。Tailscaleを導入しても、同一LANからの到達を自動で防ぐわけではありません。展示用PCでは、OSのファイアウォールでポート5000への接続元を信頼できる機器またはネットワークに制限してください。
+- ルーターのポート開放は不要です。インターネットへ直接公開しないでください。
 
 ## 必須部品
 
